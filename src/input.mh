@@ -1,0 +1,43 @@
+#ifndef INPUT_MH
+#define INPUT_MH
+
+#define __INPUT_MH_VERSION__ 1
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+@interface Input
+- (char*)take_input: (char*)prompt;
+@end
+
+
+#ifdef INPUT_MH_IMPLEMENTATION
+
+@implementation Input
++ (char*)take_input: (char*)prompt{
+    if (prompt != NULL) {
+        printf("%s", prompt);
+        fflush(stdout);
+    }
+
+    char *input = (char *)malloc(256);
+    if (input == NULL) {
+        return NULL;
+    }
+
+    if (fgets(input, 256, stdin) != NULL) {
+        size_t len = strlen(input);
+        if (len > 0 && input[len - 1] == '\n') {
+            input[len - 1] = '\0';
+        }
+        return input;
+    }
+    free(input);
+    return NULL;
+}
+@end
+
+#endif // INPUT_MH_IMPLEMENTATION
+
+#endif // INPUT_MH
